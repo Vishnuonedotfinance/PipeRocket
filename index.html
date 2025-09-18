@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agreement Tool - Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px;
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+
+    /* Home Page */
+    .home {
+      display: none;
+      height: 100vh;
+    }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 240px;
+      background: #222;
+      color: white;
+      padding-top: 20px;
+      transform: translateX(-240px);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+    }
+    .sidebar.active {
+      transform: translateX(0);
+    }
+    .sidebar a, .dropdown-btn {
+      display: block;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .sidebar a:hover, .dropdown-btn:hover {
+      background: #444;
+    }
+    .dropdown-container {
+      display: none;
+      background: #333;
+      padding-left: 20px;
+    }
+    .dropdown-container a {
+      padding: 10px 20px;
+      display: block;
+      font-size: 14px;
+    }
+    .hamburger {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .content {
+      margin-left: 20px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div class="login-container" id="loginPage">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- Home Page -->
+  <div class="home" id="homePage">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <div class="sidebar" id="sidebar">
+      <a href="#">🏠 Home</a>
+      <a href="#">📊 Financials Dashboard</a>
+
+      <div class="dropdown-btn">📄 Agreement Generators ▼</div>
+      <div class="dropdown-container">
+        <a href="#">NDA</a>
+        <a href="#">SLA</a>
+        <a href="#">ICA</a>
+      </div>
+
+      <a href="#">📑 Offer Letter Generator</a>
+      <a href="#">💰 Payroll Dashboard</a>
+      <a href="#">📂 Others</a>
+      <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+
+    <div class="content">
+      <h1>Welcome to Agreement Tool</h1>
+      <p>Select an option from the menu.</p>
+    </div>
+  </div>
+
+  <script>
+    // Fixed login credentials
+    const FIXED_USERNAME = "admin";
+    const FIXED_PASSWORD = "1234";
+
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user === FIXED_USERNAME && pass === FIXED_PASSWORD) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("homePage").style.display = "block";
+        sessionStorage.setItem("loggedIn", "true");
+      } else {
+        alert("Invalid credentials!");
+      }
+    }
+
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    function logout() {
+      sessionStorage.removeItem("loggedIn");
+      document.getElementById("homePage").style.display = "none";
+      document.getElementById("loginPage").style.display = "flex";
+    }
+
+    // Dropdown toggle
+    document.addEventListener("DOMContentLoaded", function() {
+      const dropdown = document.querySelector(".dropdown-btn");
+      const dropdownContainer = document.querySelector(".dropdown-container");
+      dropdown.addEventListener("click", function() {
+        dropdownContainer.style.display =
+          dropdownContainer.style.display === "block" ? "none" : "block";
+      });
+
+      // Prevent access without login
+      if (sessionStorage.getItem("loggedIn") === "true") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("homePage").style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
